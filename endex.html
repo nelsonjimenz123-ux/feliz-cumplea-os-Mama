@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz cumpleaños, mamá</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{--bg:#fdeef0;--ink:#3b1f3a;--rose:#d94f74;--gold:#f2b544;--card:#fff8f0;--soft:#7a5a78;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1529;--ink:#fbe7ea;--soft:#d9b8d3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1529;--ink:#fbe7ea;--soft:#d9b8d3;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+section{max-width:640px;margin:0 auto;padding:56px 22px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(2.4rem,10vw,4.2rem)}
+h2{font-size:clamp(1.6rem,6vw,2.2rem)}
+.sub{color:var(--soft);margin:0 0 1.5rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:.8em 1.6em;background:var(--rose);color:#fff;font-weight:600}
+button:focus-visible,.flame:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#cake{width:min(300px,80vw);margin:8px auto 0;display:block;overflow:visible}
+.flame{cursor:pointer;transform-origin:center bottom;transform-box:fill-box;animation:flick .5s infinite alternate}
+.flame.off{animation:none;opacity:0;transition:opacity .4s}
+@keyframes flick{to{transform:scale(1.12,.92) rotate(3deg)}}
+#wish{min-height:2em;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.3rem;color:var(--rose)}
+.env{position:relative;width:min(340px,86vw);height:220px;margin:0 auto}
+.env .back{position:absolute;inset:60px 0 0;background:#e8708a;border-radius:6px}
+.env .flap{position:absolute;top:60px;left:0;right:0;height:110px;background:#d94f74;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .front{position:absolute;inset:60px 0 0;background:#f08aa0;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:6px}
+.env .seal{position:absolute;left:50%;top:140px;transform:translate(-50%,-50%);font-size:1.8rem;z-index:4;transition:opacity .3s}
+.env.open .seal{opacity:0}
+#letter{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.2s ease,opacity .8s;margin-top:-10px}
+#letter.show{max-height:3200px;opacity:1;margin-top:24px}
+.paper{background:#fff8f0;color:#3b1f3a;text-align:left;padding:34px 28px;border-radius:6px;box-shadow:0 10px 30px rgba(59,31,58,.25);font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.12rem;line-height:1.75;background-image:repeating-linear-gradient(transparent 0 1.74rem,rgba(217,79,116,.12) 1.74rem 1.8rem)}
+.paper p{margin:0 0 1em}.paper .sig{font-style:italic;text-align:right;color:#d94f74}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{perspective:700px;height:130px;background:none;border:0;padding:0;border-radius:14px}
+.card i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:14px;font-style:normal;backface-visibility:hidden;transition:transform .5s}
+.card{position:relative;color:inherit}
+.f{background:var(--rose);color:#fff;font-family:Fraunces,Georgia,serif;font-size:1.25rem}
+.b{background:var(--gold);color:#3b1f3a;transform:rotateY(180deg);font-weight:600}
+.card.flip .f{transform:rotateY(180deg)}.card.flip .b{transform:rotateY(0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:40;animation:up 3s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}.heart{animation-duration:.01s}}
+.w{color:#d94f74;border-bottom:2px dotted #d94f74;cursor:pointer;font-weight:600}
+.note{background:rgba(242,181,68,.35);border-radius:6px;padding:0 6px;margin-left:4px;font:600 .9rem Nunito,sans-serif}
+.ch{display:inline-block;white-space:pre;animation:pop .7s both}@keyframes pop{from{transform:translateY(30px) scale(.5);opacity:0}}
+.bal{position:fixed;bottom:-90px;width:44px;height:56px;padding:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;z-index:5;opacity:.8;animation:float linear forwards}
+@keyframes float{to{transform:translate(30px,-125vh)}}
+.spark{position:fixed;pointer-events:none;z-index:60;animation:sp .9s forwards}
+@keyframes sp{to{transform:translateY(-24px) scale(.3);opacity:0}}
+.paper p{opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+#letter.show .paper p{opacity:1;transform:none;transition-delay:calc(var(--i)*.9s + .5s)}
+@media (prefers-reduced-motion:reduce){.ch,.spark{animation:none}.paper p{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section>
+  <h1 id="t">Feliz cumpleaños, mamá</h1>
+  <p class="sub">Hoy el día es todo tuyo. Toca las velas para apagarlas.</p>
+  <svg id="cake" viewBox="0 0 300 250" role="img" aria-label="Pastel con cinco velas">
+    <ellipse cx="150" cy="232" rx="130" ry="12" fill="#3b1f3a" opacity=".15"/>
+    <rect x="30" y="150" width="240" height="80" rx="12" fill="#d94f74"/>
+    <rect x="30" y="150" width="240" height="26" rx="12" fill="#fff8f0"/>
+    <path d="M40 170q12 22 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" fill="#fff8f0"/>
+    <rect x="55" y="105" width="190" height="46" rx="10" fill="#e8708a"/>
+    <g id="candles"></g>
+  </svg>
+  <p id="wish" aria-live="polite"></p>
+</section>
+
+<section id="cartaSec">
+  <h2>Tengo algo para ti</h2>
+  <p class="sub">Ábrelo con calma.</p>
+  <div class="env" id="env"><div class="back"></div><div class="flap"></div><div class="front"></div><div class="seal">💌</div></div>
+  <p><button id="open">Abrir la carta</button></p>
+  <div id="letter"><div class="paper">
+    <p>Querida mamá:</p>
+    <p class="hint" style="font-size:.9rem;font-family:Nunito,sans-serif;color:#7a5a78">Toca las palabras rosadas 💗 para descubrir algo.</p>
+    <p>Querida mamá, hoy no es un día cualquiera: es el día en que el mundo se volvió un poquito más <b class="w" tabindex="0" role="button" data-m="Y desde entonces no ha dejado de mejorar 🌍">bonito</b> porque llegaste tú.</p>
+    <p>Cuando pienso en mi vida, siempre te veo a ti al fondo de cada recuerdo: cuidándome, preocupándote, dándolo todo sin pedir nada a cambio. Gracias por cada <b class="w" tabindex="0" role="button" data-m="Esos que arreglaban hasta el peor día 🤗">abrazo</b> cuando más lo necesité, por tus consejos aunque a veces no quise escucharlos y por creer en mí cuando ni yo lo hacía.</p>
+    <p>Con tu ejemplo me enseñaste lo que es ser <b class="w" tabindex="0" role="button" data-m="Más de lo que tú misma crees 💪">fuerte</b>, trabajar duro y tener un corazón enorme. Sé todo lo que has sacrificado, y aunque no siempre te lo diga, lo veo y lo valoro. Todo lo bueno que hay en mí lo aprendí de ti.</p>
+    <p>Quiero que hoy descanses, te rías mucho y te sientas tan querida como realmente eres. Te mereces todo lo bueno que la vida pueda darte, y yo voy a estar aquí para celebrarlo contigo, hoy y siempre.</p>
+    <p>Feliz cumpleaños, mamá. Te quiero con todo mi corazón.</p>
+    <p class="sig">Con todo mi amor, siempre.</p>
+    <p style="text-align:center"><button id="sbtn">Toca aquí, tengo un último mensaje 💝</button></p>
+    <div id="sur" hidden><p style="text-align:center">Si llegaste hasta aquí, quiero que sepas algo: no hay regalo que alcance para agradecerte todo lo que haces por mí. Eres mi lugar seguro, mi mejor ejemplo y mi mayor suerte. Te amo, mamá. 💖</p></div>
+  </div></div>
+</section>
+
+<section>
+  <h2>Lo que más quiero de ti</h2>
+  <p class="sub">Toca cada tarjeta.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <h2>Gracias por todo, mamá</h2>
+  <p><button id="love">Lluvia de corazones</button></p>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+const cs=$('#candles'),colors=['#f2b544','#6fb3d9','#8fc97a','#fff','#d94f74'];
+let lit=5;
+for(let i=0;i<5;i++){
+  const x=75+i*38;
+  cs.insertAdjacentHTML('beforeend',`<rect x="${x-4}" y="75" width="8" height="32" rx="2" fill="${colors[i]}"/><g class="flame" tabindex="0" role="button" aria-label="Apagar vela ${i+1}"><ellipse cx="${x}" cy="62" rx="7" ry="12" fill="#f2b544"/><ellipse cx="${x}" cy="66" rx="3.5" ry="7" fill="#fff3b0"/></g>`);
+}
+const fx=$('#fx'),c=fx.getContext('2d');let ps=[],run=false;
+function size(){fx.width=innerWidth;fx.height=innerHeight}size();addEventListener('resize',size);
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cols=['#d94f74','#f2b544','#8fc97a','#6fb3d9','#fff'];
+  for(let i=0;i<160;i++)ps.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-13-3,r:Math.random()*6+3,col:cols[i%5],a:Math.random()*6});
+  if(!run){run=true;tick()}
+}
+function tick(){
+  c.clearRect(0,0,fx.width,fx.height);
+  ps.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.a+=.2;c.fillStyle=p.col;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillRect(-p.r,-p.r/2,p.r*2,p.r);c.restore()});
+  ps=ps.filter(p=>p.y<innerHeight+20);
+  if(ps.length)requestAnimationFrame(tick);else{run=false;c.clearRect(0,0,fx.width,fx.height)}
+}
+function blow(f){
+  if(f.classList.contains('off'))return;
+  f.classList.add('off');lit--;
+  if(!lit){$('#wish').textContent='Pide un deseo, mamá… te lo mereces. 🎉';confetti();setTimeout(()=>$('#cartaSec').scrollIntoView({behavior:'smooth'}),2200)}
+  else $('#wish').textContent='Faltan '+lit+(lit==1?' vela…':' velas…');
+}
+document.querySelectorAll('.flame').forEach(f=>{f.onclick=()=>blow(f);f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow(f)}}});
+
+$('#open').onclick=()=>{
+  const o=$('#env').classList.toggle('open');
+  $('#letter').classList.toggle('show',o);
+  $('#open').textContent=o?'Cerrar la carta':'Abrir la carta';
+  if(o)confetti();
+};
+const reasons=[['Tu abrazo','Siempre arregla el día.'],['Tu risa','Se contagia a todos.'],['Tu fuerza','Me enseñó a no rendirme.'],['Tu cariño','Cuidas de todos sin pedir nada.'],['Tus consejos','Casi siempre tenías razón.'],['Tu ejemplo','Quiero ser como tú.']];
+$('#grid').innerHTML=reasons.map(r=>`<button class="card" aria-label="${r[0]}"><i class="f">${r[0]}</i><i class="b">${r[1]}</i></button>`).join('');
+document.querySelectorAll('.card').forEach(k=>k.onclick=()=>k.classList.toggle('flip'));
+$('#love').onclick=()=>{
+  const em=['💖','💗','🌸','💐','✨','💕'];
+  for(let i=0;i<24;i++)setTimeout(()=>{
+    const h=document.createElement('div');h.className='heart';h.textContent=em[i%6];
+    h.style.left=Math.random()*95+'vw';h.style.fontSize=(1.2+Math.random()*1.6)+'rem';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),3100);
+  },i*110);
+  confetti();
+};
+document.querySelectorAll('.w').forEach(w=>{
+  const go=()=>{
+    const n=w.nextElementSibling;
+    if(n&&n.classList.contains('note')){n.remove();return}
+    const s=document.createElement('span');s.className='note';s.textContent=w.dataset.m;w.after(s);confetti();
+  };
+  w.onclick=go;w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+});
+$('#sbtn').onclick=()=>{$('#sur').hidden=false;$('#sbtn').hidden=true;$('#love').click()};
+const t=$('#t');t.setAttribute('aria-label',t.textContent);
+t.innerHTML=[...t.textContent].map((ch,i)=>`<span class="ch" aria-hidden="true" style="animation-delay:${i*.05}s">${ch}</span>`).join('');
+document.querySelectorAll('.paper p').forEach((p,i)=>p.style.setProperty('--i',i));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const bc=['#d94f74','#f2b544','#6fb3d9','#8fc97a','#b57edc'];
+  setInterval(()=>{
+    if(document.querySelectorAll('.bal').length>7)return;
+    const b=document.createElement('button');b.className='bal';b.setAttribute('aria-label','Reventar globo');
+    b.style.left=Math.random()*92+'vw';b.style.background=bc[Math.floor(Math.random()*5)];
+    b.style.animationDuration=(9+Math.random()*7)+'s';
+    b.onclick=()=>{b.remove();confetti()};
+    b.addEventListener('animationend',()=>b.remove());
+    document.body.appendChild(b);
+  },2200);
+  let last=0;
+  addEventListener('pointermove',e=>{
+    const n=Date.now();if(n-last<90)return;last=n;
+    const s=document.createElement('div');s.className='spark';s.textContent='✨';
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+  });
+}
+</script>
+</body>
+</html>
